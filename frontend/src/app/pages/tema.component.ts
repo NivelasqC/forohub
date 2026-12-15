@@ -19,7 +19,7 @@ import { AuthService } from '../services/auth.service';
 </div>`})
 export class TemaComponent implements OnInit {
  readonly foro=inject(ForoService);readonly auth=inject(AuthService);private readonly route=inject(ActivatedRoute);private readonly router=inject(Router);private readonly fb=inject(FormBuilder);id=0;intento=false;
- readonly form=this.fb.nonNullable.group({contenido:['',[Validators.required,Validators.minLength(2),Validators.maxLength(1000)]]});
+ readonly form=this.fb.nonNullable.group({contenido:['',[Validators.required,Validators.pattern(/\S/),Validators.minLength(2),Validators.maxLength(1000)]]});
  ngOnInit(){this.id=Number(this.route.snapshot.paramMap.get('id'));if(this.foro.tema(this.id))this.foro.visitar(this.id);}
  comentar(){this.intento=true;if(this.form.invalid)return;const u=this.auth.actual();if(!u)return;this.foro.comentar(this.id,this.form.getRawValue().contenido,u.id,u.nombre);this.form.reset();this.intento=false;}
  borrar(){if(confirm('¿Eliminar este tema y sus comentarios?')){this.foro.borrarTema(this.id);this.router.navigateByUrl('/');}}
@@ -35,7 +35,7 @@ export class TemaComponent implements OnInit {
  </div></div>`})
 export class EditorTemaComponent implements OnInit {
  readonly foro=inject(ForoService);readonly auth=inject(AuthService);private readonly fb=inject(FormBuilder);private readonly route=inject(ActivatedRoute);private readonly router=inject(Router);readonly error=signal('');edicion=false;id=0;intentado=false;
- readonly form=this.fb.nonNullable.group({titulo:['',[Validators.required,Validators.minLength(5),Validators.maxLength(100)]],categoria:['',[Validators.required]],contenido:['',[Validators.required,Validators.minLength(10),Validators.maxLength(3000)]]});
+ readonly form=this.fb.nonNullable.group({titulo:['',[Validators.required,Validators.pattern(/\S/),Validators.minLength(5),Validators.maxLength(100)]],categoria:['',[Validators.required]],contenido:['',[Validators.required,Validators.pattern(/\S/),Validators.minLength(10),Validators.maxLength(3000)]]});
  ngOnInit(){const raw=this.route.snapshot.paramMap.get('id');if(raw){this.edicion=true;this.id=Number(raw);const t=this.foro.tema(this.id);if(!t||(t.autorId!==this.auth.actual()?.id&&!this.auth.admin())){this.router.navigateByUrl('/');return;}this.form.patchValue({titulo:t.titulo,categoria:t.categoria,contenido:t.contenido});}}
  guardar(){this.intentado=true;if(this.form.invalid){this.form.markAllAsTouched();return;}const u=this.auth.actual();if(!u)return;const {titulo,categoria,contenido}=this.form.getRawValue();if(this.edicion){this.foro.editarTema(this.id,titulo,contenido,categoria);this.router.navigate(['/tema',this.id]);}else{this.router.navigate(['/tema',this.foro.crearTema(titulo,contenido,categoria,u.id,u.nombre)]);}}
 }

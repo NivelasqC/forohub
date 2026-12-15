@@ -57,6 +57,23 @@
             }
           },
           "defaultConfiguration": "development"
+        },
+        "test": {
+          "builder": "@angular/build:karma",
+          "options": {
+            "karmaConfig": "karma.conf.js",
+            "tsConfig": "tsconfig.spec.json",
+            "polyfills": [
+              "zone.js",
+              "zone.js/testing"
+            ],
+            "codeCoverage": true,
+            "codeCoverageExclude": [
+              "src/app/pages/**",
+              "src/app/app.component.ts",
+              "src/app/app.routes.ts"
+            ]
+          }
         }
       }
     }
