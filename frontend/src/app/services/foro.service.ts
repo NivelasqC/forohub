@@ -22,8 +22,8 @@ function getSaved<T>(key:string, initial:T):T {try{const val=localStorage.getIte
 @Injectable({providedIn:'root'})
 export class ForoService {
  private readonly http=inject(HttpClient);
- private readonly foroApi='http://localhost:8082/api';
- private readonly moderacionApi='http://localhost:8083/api/moderacion';
+ private readonly foroApi='/api';
+ private readonly moderacionApi='/api/moderacion';
  private readonly _temas=signal<Tema[]>(getSaved(TKEY,semilla));
  private readonly _comentarios=signal<Comentario[]>(getSaved(CKEY,comentariosIniciales));
  readonly temas=this._temas.asReadonly();readonly comentarios=this._comentarios.asReadonly();readonly categorias=CATEGORIAS;
