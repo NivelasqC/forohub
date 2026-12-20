@@ -1,0 +1,20 @@
+services:
+  usuarios:
+    environment:
+      SPRING_PROFILES_ACTIVE: oracle
+      ORACLE_JDBC_URL: ${ORACLE_JDBC_URL:-jdbc:oracle:thin:@//host.docker.internal:1521/FREEPDB1}
+      ORACLE_USERNAME: ${ORACLE_USERNAME:-FOROHUB}
+      ORACLE_PASSWORD: ${ORACLE_PASSWORD:?Define ORACLE_PASSWORD en .env}
+  foro:
+    environment:
+      SPRING_PROFILES_ACTIVE: oracle
+      ORACLE_JDBC_URL: ${ORACLE_JDBC_URL:-jdbc:oracle:thin:@//host.docker.internal:1521/FREEPDB1}
+      ORACLE_USERNAME: ${ORACLE_USERNAME:-FOROHUB}
+      ORACLE_PASSWORD: ${ORACLE_PASSWORD:?Define ORACLE_PASSWORD en .env}
+  moderacion:
+    environment:
+      SPRING_PROFILES_ACTIVE: oracle
+      ORACLE_JDBC_URL: ${ORACLE_JDBC_URL:-jdbc:oracle:thin:@//host.docker.internal:1521/FREEPDB1}
+      ORACLE_USERNAME: ${ORACLE_USERNAME:-FOROHUB}
+      ORACLE_PASSWORD: ${ORACLE_PASSWORD:?Define ORACLE_PASSWORD en .env}
+      FORO_API_URL: http://foro:8082
